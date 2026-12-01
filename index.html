@@ -2065,8 +2065,7 @@ document.addEventListener('click',async e=>{
     if(act==='dm-back'){ttsStop();dailyQ.day=null;dailyQ.topic=null;renderApp('daily');document.getElementById('appBody').scrollTop=0}
     if(act==='dm-clean'){dailyQ.clean=!dailyQ.clean;renderApp('daily')}
     if(act==='dm-cleango'){const n=+id,D=dmOldDays(n),lbl=DM_CLEAN.find(q=>q[0]===n)?.[1]||'';if(!D.length)return;
-      if(!confirm('למחוק '+D.length+' תיקיות של מייל יומי ('+lbl+')?
-מ־'+dd(D.sort()[0])+' עד '+dd(D.at(-1))))return;
+      if(!confirm('למחוק '+D.length+' תיקיות של מייל יומי ('+lbl+')?\nמ־'+dd(D.sort()[0])+' עד '+dd(D.at(-1))))return;
       dailyQ.clean=false;const r=await dmDeleteDays(D);toast(r.fail?'נמחקו '+r.done+' · '+r.fail+' נכשלו':'נמחקו '+D.length+' תיקיות ✓');renderApp('daily')}
     if(act==='dm-fdel'){const d=dailyQ.day,c=(LISTS.daily||[]).filter(q=>(q.date||'')===d).length;if(d==null||!confirm('למחוק את כל התיקייה „מייל יומי '+(d?dd(d):'—')+'” ('+c+' נושאים)?'))return;
       ttsStop();const r=await dmDeleteDays([d]);dailyQ.day=null;dailyQ.topic=null;toast(r.fail?'חלק לא נמחק — בדקו חיבור':'התיקייה נמחקה ✓');renderApp('daily');document.getElementById('appBody').scrollTop=0}
