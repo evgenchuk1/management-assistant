@@ -1001,7 +1001,7 @@ function back(){
 function openFull(key){
   const a=APPS[key];if(!a.url){toast('האפליקציה בפיתוח — בקרוב');return}
   document.getElementById('frTitle').textContent=a.he;
-  document.getElementById('frame').src=a.url;
+  document.getElementById('frame').src=a.url+(a.url.includes('?')?'&':'?')+'t='+Date.now(); // תמיד גרסה עדכנית
   document.getElementById('frExt').onclick=()=>window.open(a.url,'_blank');
   stack.push('frame');show('frame');
 }
