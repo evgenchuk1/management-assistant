@@ -343,6 +343,15 @@ body.fab .home .foot{padding-right:62px}
 .dmday-h h3{flex:1;margin:0;font-size:20px;color:var(--navy);font-weight:900}
 .dmday-h .bk,.dm-all{border:1.5px solid var(--gold);background:#FBF6EA;color:var(--navy);border-radius:12px;padding:7px 12px;font:inherit;font-size:14.5px;font-weight:800;cursor:pointer}
 .dm-all.on{background:var(--navy);color:#fff}
+.dm-clr{flex:none;border:1.5px solid var(--gold);background:#FBF6EA;color:var(--navy);border-radius:14px;padding:0 12px;font:inherit;font-size:19px;cursor:pointer}
+.dm-clr.on{background:var(--navy)}
+.dmday-h .dm-fdel{border:1.5px solid #E2B4B4;background:#FFF4F4;color:#A33;border-radius:12px;padding:7px 10px;font:inherit;font-size:14.5px;cursor:pointer}
+.dmclean{border:1.5px solid var(--gold);background:#FFFDF7}
+.dmclean h4{margin:0 0 4px;color:var(--navy);font-size:16px}
+.dmclean .opts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.dmclean .opts button{display:flex;justify-content:space-between;align-items:center;border:1.5px solid #E2B4B4;background:#FFF4F4;color:#8A2A2A;border-radius:12px;padding:10px 12px;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+.dmclean .opts button:disabled{opacity:.45;cursor:default}
+.dmclean .opts small{font-weight:600;color:#6b6b6b}
 .dmt{display:flex;align-items:center;gap:8px;cursor:pointer}
 .dmt b{flex:1;font-size:17.5px;line-height:1.3;color:var(--navy)}
 .dmt .ch{color:var(--muted);font-size:13px;transition:transform .15s}.dm.op .dmt .ch{transform:rotate(-90deg)}
@@ -1368,7 +1377,15 @@ function renderLibrary(){
    Firestore ma_daily: {title, from, date, shelf, src: mail|wa, pointsJson, due, docsJson, body, subject}
    ✉️ מהמייל etsipis@013.net — סקריפט docs_import.py (משימת Windows DocsImport013, כל 15 דק') מסכם עם AI;
    💬 מהקבוצה — צילומי המיילים שנשלחים בקבוצת WhatsApp: „＋ צילומים מהקבוצה” → AI מסכם כאן בטלפון */
-let dailyQ={busy:'',menu:null,body:{},bodyOpen:null,day:null,topic:null};
+let dailyQ={busy:'',menu:null,body:{},bodyOpen:null,day:null,topic:null,clean:false};
+/* ניקוי תיקיות ישנות — מוחק רק את רשומות ma_daily (המסמכים המצורפים נשארים בידיעון/נוהלים);
+   ma_mail_seen נשאר, ולכן מייל שנמחק לא ייובא שוב */
+const DM_CLEAN=[[7,'יותר משבוע'],[30,'יותר מחודש'],[90,'יותר מ־3 חודשים']];
+const dmOldDays=n=>{const t=startOfDay(new Date());return [...new Set((LISTS.daily||[]).map(x=>x.date||''))].filter(d=>d&&daysFrom(d,t)<-n)};
+async function dmDeleteDays(days){const set=new Set(days),L=(LISTS.daily||[]).filter(x=>set.has(x.date||''));let done=0,fail=0;
+  for(let i=0;i<L.length;i+=8){await Promise.all(L.slice(i,i+8).map(x=>fsDel('ma_daily/'+x.id).then(()=>{done++;LISTS.daily=LISTS.daily.filter(q=>q.id!==x.id)}).catch(()=>fail++)));
+    dailyQ.busy='מוחק… '+done+'/'+L.length;renderApp('daily')}
+  dailyQ.busy='';return {done,fail}}
 const DAILY_ROLE='You help the deputy manager of Shufersal branch 118 (דיל אילת הסתת, Eilat). Write in short, plain Hebrew. Keep ONLY what matters for running the branch: '+
   'tasks to do, deadlines and dates, counts (ספירות), orders and stock (מלאי), price changes and promotions, displays (תצוגות, פלנוגרמות), staff/hours rules, inspections, holidays. '+
   'Drop greetings, signatures, distribution lists, phone numbers. Branch 118 is a "דיל" format store: when prices are given per format (דיל / שלי / יוניברס / אונליין), give the דיל price. '+
@@ -1406,12 +1423,15 @@ function renderDaily(){
           ${bo?`<div class="dmb">${dailyQ.body[x.id]==null?'⏳ טוען…':`<button class="ttsb${TTS.id==='b'+x.id?' on':''}" style="float:left;margin:0 0 6px 6px" data-act="dm-saybody" data-id="${x.id}" data-tts="b${x.id}" aria-label="הקראת המייל">${TTS.id==='b'+x.id?'■':'▶'}</button>`+esc(dailyQ.body[x.id]||'(אין טקסט)')}</div>`:''}
         </div>`:''}</div>`};
     return `<div class="dmday-h"><button class="bk" data-act="dm-back">→ לארון</button><h3>מייל יומי ${dd(dailyQ.day)}</h3>
-      <button class="dm-all${TTS.id===dk?' on':''}" data-act="dm-sayall" data-tts="${dk}" data-ttsl="🔊 הכל">${TTS.id===dk?'■ עצירה':'🔊 הכל'}</button></div>
+      <button class="dm-all${TTS.id===dk?' on':''}" data-act="dm-sayall" data-tts="${dk}" data-ttsl="🔊 הכל">${TTS.id===dk?'■ עצירה':'🔊 הכל'}</button>
+      <button class="dm-fdel" data-act="dm-fdel" aria-label="מחיקת התיקייה">🗑️</button></div>
       <div class="note" style="margin:-4px 2px 10px">${dayLbl(dailyQ.day)} · ${list.length} נושאים — לחצו על נושא לפתיחה, ▶ להקראה</div>`+busy+list.map(item).join('');
   }
   dailyQ.day=null;
   // ── ארון: תיקייה לכל יום, מדף לכל חודש ──
-  let h=`<div class="yd-add"><label class="yd-up">＋ צילומים מהקבוצה<input type="file" id="dmFiles" accept="image/*" multiple hidden></label>${all.length?searchBox('חיפוש…'):''}</div>`+busy;
+  let h=`<div class="yd-add"><label class="yd-up">＋ צילומים מהקבוצה<input type="file" id="dmFiles" accept="image/*" multiple hidden></label>${all.length?searchBox('חיפוש…'):''}${dates.length?`<button class="dm-clr${dailyQ.clean?' on':''}" data-act="dm-clean" aria-label="ניקוי תיקיות ישנות">🧹</button>`:''}</div>`+busy;
+  if(dailyQ.clean&&dates.length&&!dailyQ.busy)h+=`<div class="card dmclean"><h4>🧹 ניקוי תיקיות ישנות</h4><div class="note" style="margin:0">מוחק את התיקיות (הסיכומים) של הימים הישנים. מסמכים שנשמרו בידיעון / בנוהלים לא נמחקים. מייל שנמחק לא ייכנס שוב.</div>
+    <div class="opts">${DM_CLEAN.map(([n,l])=>{const c=dmOldDays(n).length;return `<button data-act="dm-cleango" data-id="${n}"${c?'':' disabled'}><span>🗑️ ${l}</span><small>${c?c+' תיקיות':'אין'}</small></button>`}).join('')}</div></div>`;
   if(!all.length&&!dailyQ.busy)return h+`<div class="card"><div class="empty">עוד אין מיילים.<br>✉️ מיילי עבודה מ-Snif118 נכנסים לכאן לבד (כל 15 דקות).<br>💬 צילומי מיילים מהקבוצה — „＋ צילומים מהקבוצה”.</div></div>`;
   const byM={};dates.forEach(d=>{const m=d.slice(0,7);(byM[m]=byM[m]||[]).push(d)});
   const secs=Object.keys(byM).sort().reverse().map(m=>`<div class="ar-sec"><div class="ar-row">${byM[m].map((d,i)=>{const L=byDay[d];
@@ -2043,6 +2063,13 @@ document.addEventListener('click',async e=>{
     if(act==='lib'){go(id)}
     if(act==='dm-day'){dailyQ.day=id;dailyQ.topic=null;dailyQ.menu=null;dailyQ.bodyOpen=null;listQ='';ttsStop();renderApp('daily');document.getElementById('appBody').scrollTop=0}
     if(act==='dm-back'){ttsStop();dailyQ.day=null;dailyQ.topic=null;renderApp('daily');document.getElementById('appBody').scrollTop=0}
+    if(act==='dm-clean'){dailyQ.clean=!dailyQ.clean;renderApp('daily')}
+    if(act==='dm-cleango'){const n=+id,D=dmOldDays(n),lbl=DM_CLEAN.find(q=>q[0]===n)?.[1]||'';if(!D.length)return;
+      if(!confirm('למחוק '+D.length+' תיקיות של מייל יומי ('+lbl+')?
+מ־'+dd(D.sort()[0])+' עד '+dd(D.at(-1))))return;
+      dailyQ.clean=false;const r=await dmDeleteDays(D);toast(r.fail?'נמחקו '+r.done+' · '+r.fail+' נכשלו':'נמחקו '+D.length+' תיקיות ✓');renderApp('daily')}
+    if(act==='dm-fdel'){const d=dailyQ.day,c=(LISTS.daily||[]).filter(q=>(q.date||'')===d).length;if(d==null||!confirm('למחוק את כל התיקייה „מייל יומי '+(d?dd(d):'—')+'” ('+c+' נושאים)?'))return;
+      ttsStop();const r=await dmDeleteDays([d]);dailyQ.day=null;dailyQ.topic=null;toast(r.fail?'חלק לא נמחק — בדקו חיבור':'התיקייה נמחקה ✓');renderApp('daily');document.getElementById('appBody').scrollTop=0}
     if(act==='dm-top'){if(e.target.closest('.ttsb'))return;dailyQ.topic=dailyQ.topic===id?null:id;dailyQ.menu=null;renderApp('daily')}
     if(act==='dm-say'){const x=(LISTS.daily||[]).find(q=>q.id===id);if(x)ttsSpeak(id,dmText(x))}
     if(act==='dm-sayall'){const L=(LISTS.daily||[]).filter(q=>(q.date||'')===dailyQ.day).sort((a,b)=>(a.title||'').localeCompare(b.title||''));
