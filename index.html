@@ -828,7 +828,7 @@ table.al td.x{width:34px;text-align:center}
 <script type="module">
 /* ═════════════ CONFIG ═════════════ */
 const APPS = {
-  expiry: {url:'https://leafy-belekoy-06f768.netlify.app/', he:'פגי תוקף', en:'Expiry Tracker'},
+  expiry: {url:'https://expirypro-app.web.app/', he:'פגי תוקף', en:'ExpiryPro'},
   spira:  {url:'https://evgenchuk1.github.io/order-schedule/spira.html', he:'מה סופרים היום', en:"Today's counts"},
   sidur:  {url:'https://evgenchuk1.github.io/sidur-avoda/', he:'סידור עבודה', en:'Work schedule'},
   orders: {url:'https://evgenchuk1.github.io/order-schedule/', he:'מה מזמינים היום', en:"Today's orders"},
@@ -1126,8 +1126,11 @@ function renderApp(key){
     const e=expiryFor(day);
     const row=p=>`<div class="row"><div class="tx"><div class="nm">${esc(p.name||'—')}</div></div><span class="xd">${dd(p.expiryDate)}</span></div>`;
     if(!expiryLive)h+='<div class="card"><div class="empty">⏳ טוען נתונים…</div></div>';
+    if(epNoKey)h+=card('⏰ ExpiryPro','ExpiryPro','<div class="empty">פגי התוקף של סניף 118 מנוהלים באפליקציית ExpiryPro — פתחו אותה בכפתור למטה</div>');
+    else{
+    if(epExpired)h+=card('⛔ פג תוקף','Expired',`<div class="empty" style="color:var(--maroon)">${epExpired} מוצרים שפג תוקפם — הפירוט ב-ExpiryPro</div>`,epExpired);
     h+=card('🔴 היום','Today',e.today.length?e.today.map(row).join(''):'<div class="ok">✓ אין</div>',e.today.length);
-    h+=card('🟠 מחר','Tomorrow',e.tomorrow.length?e.tomorrow.map(row).join(''):'<div class="ok">✓ אין</div>',e.tomorrow.length);
+    h+=card('🟠 מחר','Tomorrow',e.tomorrow.length?e.tomorrow.map(row).join(''):'<div class="ok">✓ אין</div>',e.tomorrow.length);}
     if(OWN(branch))h+=`<button class="open-full" data-go="expedit">＋ הזנה וניהול מוצרים</button>`;
   }
   if(key==='expedit')h+=renderExpEdit();
@@ -2016,7 +2019,7 @@ function renderOwnPeople(){
      <button class="mini-x" data-act="em-edit" data-id="${e.id}">✏️</button><button class="mini-x" data-act="em-del" data-id="${e.id}">✕</button></div>`).join(''):'<div class="empty">עדיין אין עובדים — הוסיפו למעלה</div>')+'</div>';
 }
 
-/* ── פגי תוקף של סניף 208/266: הזנה ומחיקה (אותה טבלה כמו Expiry Tracker) ── */
+/* ── פגי תוקף של סניף 208/266: הזנה ומחיקה (products_<סניף> ב-Expiry Tracker; סניף 118 — ExpiryPro) ── */
 function renderExpEdit(){
   const all=expiry.filter(p=>p.expiryDate).slice().sort((a,b)=>a.expiryDate.localeCompare(b.expiryDate));
   const form=`<div class="card"><h2>＋ מוצר חדש · ${BRANCHES[branch]}</h2><div class="frm">
@@ -2172,8 +2175,9 @@ function panelData(d){
   const orders=o.length?o.map(x=>`<div class="it" style="${x.past?'opacity:.45':''}">${x.ic||'📦'} ${esc(x.nm)} <span class="k">${x.dl}</span></div>`).join(''):'<div class="mut">אין הזמנות</div>';
   const sidur=sd.ok?'<div class="sd2">'+sd.depts.filter(dp=>dp.all.length).map(sdDept).join('')+'</div>':`<div class="mut">${sd.own?'אין סידור לסניף זה':d.getDay()===6?'שבת':'אין סידור לתאריך זה'}</div>`;
   const ex=(arr)=>arr.map(p=>esc(p.name)).join(', ');
-  const expiryH=!expiryLive?'<div class="mut">טוען…</div>':
-    (e.expired.length?`<div class="it" style="color:var(--maroon)"><span class="k" style="color:var(--maroon)">⛔ פג (${e.expired.length}):</span> ${ex(e.expired.slice(0,4))}${e.expired.length>4?'…':''}</div>`:'')+
+  const expiryH=!expiryLive?'<div class="mut">טוען…</div>':epNoKey?'<div class="it">⏰ פגי התוקף מנוהלים ב-ExpiryPro — לחצו לפתיחה</div>':
+    (e.expired.length?`<div class="it" style="color:var(--maroon)"><span class="k" style="color:var(--maroon)">⛔ פג (${e.expired.length}):</span> ${ex(e.expired.slice(0,4))}${e.expired.length>4?'…':''}</div>`:
+     epExpired?`<div class="it" style="color:var(--maroon)"><span class="k" style="color:var(--maroon)">⛔ פג:</span> ${epExpired} מוצרים — הפירוט ב-ExpiryPro</div>`:'')+
     `<div class="it"><span class="k" style="color:var(--red)">🔴 היום (${e.today.length}):</span> ${ex(e.today)||'—'}</div>`+
     `<div class="it"><span class="k" style="color:var(--orange)">🟠 מחר (${e.tomorrow.length}):</span> ${ex(e.tomorrow)||'—'}</div>`;
   const techH=!ticketsLive?'<div class="mut">טוען…</div>':(t.length?t.slice(0,6).map(x=>`<div class="it"><span class="dot" style="background:${ageColor(x.age)}"></span>${esc(x.description)} <span class="mut">(${x.age} י׳)</span></div>`).join('')+(t.length>6?`<div class="mut">+ עוד ${t.length-6}</div>`:''):'<div class="it ok">✓ אין תקלות פתוחות</div>');
@@ -2298,10 +2302,24 @@ async function fsList(col,fields){
   }while(tok);
   return out;
 }
+/* 13.12.2026 — סניף 118 עבר מ-Expiry Tracker ל-ExpiryPro: היום/מחר + מספר הפגים מהשרת של ExpiryPro (API של הווידג'ט, בלי תמונות).
+   EP_KEY = מפתח ווידג'ט של ExpiryPro לסניף 118; ריק → מוצג רק כפתור לפתיחת ExpiryPro. סניפים 208/266 ממשיכים להזין בעצמם (products_<סניף>). */
+const EP_KEY='';
+let epExpired=0,epNoKey=false;
 async function loadExpiry(){
   const b=branch;
-  try{const list=await fsList(b===118?'products':'products_'+b,['name','category','expiryDate']);
-    if(b!==branch)return;expiry=list;expiryLive=true;renderAll()}catch(e){console.log('expiry',e.message)}
+  try{
+    if(b===118){
+      if(!EP_KEY){epNoKey=true;expiry=[];epExpired=0;expiryLive=true;renderAll();return}
+      const r=await fetch('https://expirypro-app.web.app/api/widget?k='+EP_KEY+'&t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);
+      const j=await r.json();if(b!==branch)return;
+      epNoKey=false;epExpired=+j.ex||0;
+      expiry=[...(j.today||[]),...(j.tomorrow||[])].map((x,i)=>({id:'ep'+i,name:x.n,expiryDate:x.e}));
+    }else{
+      const list=await fsList('products_'+b,['name','category','expiryDate']);if(b!==branch)return;
+      epNoKey=false;epExpired=0;expiry=list;
+    }
+    expiryLive=true;renderAll()}catch(e){console.log('expiry',e.message)}
 }
 async function loadTickets(){
   const b=branch;
