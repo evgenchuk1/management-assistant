@@ -1376,7 +1376,7 @@ function cleanHist(dow,ids){const today=iso(new Date()),f=pd(today);f.setDate(f.
   return out.sort((a,b)=>b.x.localeCompare(a.x))}
 function renderCleanDay(){const W=cleanWeek(cleanWk),D=W.days.find(q=>q.x===cleanDay)||{x:cleanDay,it:[]},dx=pd(D.x),today=W.today;
   const H=cleanHist(dx.getDay(),new Set(D.it.map(o=>o.t.id)));
-  return `<div class="clsheet" data-act="cl-dayx"></div><div class="clbig" role="dialog"><div class="dh${D.x===today?' today':''}">יום ${HEDAY[dx.getDay()]} <span>${dd(D.x)}</span><button data-act="cl-dayx" aria-label="סגירה">✕</button></div><div class="bd">
+  return `<div class="clsheet" data-act="cl-dayx" onclick=""></div><div class="clbig" role="dialog"><div class="dh${D.x===today?' today':''}">יום ${HEDAY[dx.getDay()]} <span>${dd(D.x)}</span><button data-act="cl-dayx" aria-label="סגירה">✕</button></div><div class="bd">
   ${D.it.length?D.it.map(({t,k,x})=>`<div class="clit${k==='late'?' late':k==='done'?' done':k==='pre'?' pre':''}"><div class="t">${k==='done'?'✓ ':k==='late'?'⚠ ':k==='pre'?'🔔 ':'🧽 '}${esc(t.nm)}
     <small>${k==='late'?'באיחור מ-'+dd(x)+' · ':k==='pre'?'התרעה: ב-'+dd(x)+' · ':k==='cont'?'יום 2 — המשך · ':k==='done'?'בוצע · ':''}${perTxt(t)}${t.note?' · 📝 '+esc(t.note):''}</small></div>
     ${k!=='done'&&k!=='pre'&&t.next&&t.next<=today&&t.n?`<button data-act="cl-done" data-id="${t.id}">✓ בוצע</button>`:''}<button data-act="cl-edit" data-id="${t.id}" aria-label="עריכה">✏️</button></div>`).join(''):'<div class="empty" style="text-align:center">אין ניקיון מיוחד ביום הזה</div>'}
@@ -1386,13 +1386,13 @@ function renderCleanDay(){const W=cleanWeek(cleanWk),D=W.days.find(q=>q.x===clea
 function renderCleanWeek(){const W=cleanWeek(cleanWk);
   const lbl=cleanWk===0?'השבוע':cleanWk===1?'שבוע הבא':cleanWk===-1?'שבוע שעבר':(cleanWk>0?'בעוד '+cleanWk+' שבועות':'לפני '+(-cleanWk)+' שבועות');
   return `<div class="card"><div class="clwk"><button data-act="cl-wk" data-id="-1" aria-label="שבוע קודם"${cleanWk<=-4?' disabled':''}>›</button><b>${lbl}<br><span style="font-weight:600;color:var(--muted);font-size:15px">${dd(W.a)} – ${dd(W.z)}</span></b><button data-act="cl-wk" data-id="1" aria-label="שבוע הבא">‹</button></div>
-  <div class="clcal">${W.days.map(D=>{const dx=pd(D.x);return `<div class="clday${D.x===W.today?' today':D.x<W.today?' past':''}" data-act="cl-day" data-id="${D.x}"><div class="dh">${HEDAY[dx.getDay()]}<span>${dx.getDate()}.${dx.getMonth()+1}</span></div><div class="bd">${
+  <div class="clcal">${W.days.map(D=>{const dx=pd(D.x);return `<div class="clday${D.x===W.today?' today':D.x<W.today?' past':''}" data-act="cl-day" data-id="${D.x}" role="button" tabindex="0" onclick=""><div class="dh">${HEDAY[dx.getDay()]}<span>${dx.getDate()}.${dx.getMonth()+1}</span></div><div class="bd">${
     D.it.length?D.it.map(({t,k,x})=>`<div class="clit${k==='late'?' late':k==='done'?' done':k==='pre'?' pre':''}">${k==='done'?'✓ ':k==='late'?'⚠ ':k==='pre'?'🔔 ':'🧽 '}${esc(t.nm)}${
       k==='late'?`<small>באיחור מ-${dd(x)}</small>`:k==='pre'?`<small>התרעה: ב-${dd(x)} (בעוד ${dLeft(x)} י׳)</small>`:k==='cont'?'<small>יום 2 — המשך</small>':k==='done'?'<small>בוצע</small>':t.note?`<small>${esc(t.note)}</small>`:''}</div>`).join(''):'<div class="em">—</div>'}</div></div>`}).join('')}</div>
   <div class="note">לחיצה על יום — פתיחה בגדול + היסטוריה. ${CLEAN.some(t=>!t.next)?`<span style="color:#A06A00">⚠ ללא תאריך: ${CLEAN.filter(t=>!t.next).map(t=>esc(t.nm)).join(' · ')}</span>`:''}</div></div>`}
 function cleanRow(t){const k=t.next?dLeft(t.next):null;
   const st=k==null?'<span class="tag" style="background:#E0A526">לקבוע תאריך</span>':k<0?`<span class="tag" style="background:#B3261E">באיחור ${-k} י׳</span>`:k===0?'<span class="tag" style="background:#B3261E">היום</span>':k===1?'<span class="tag gold">מחר</span>':`<span class="tag" style="background:#EEF2F8;color:var(--navy)">בעוד ${k} י׳</span>`;
-  return `<div class="row"><div class="ic">🧽</div><div class="tx" data-act="cl-edit" data-id="${t.id}" style="cursor:pointer"><div class="nm">${esc(t.nm)}</div>
+  return `<div class="row"><div class="ic">🧽</div><div class="tx" data-act="cl-edit" data-id="${t.id}" style="cursor:pointer" onclick=""><div class="nm">${esc(t.nm)}</div>
     <div class="ds">${perTxt(t)}${t.next?' · הבא: '+dd(t.next)+' (יום '+HEDAY[pd(t.next).getDay()]+')':''}${t.last?' · בוצע: '+dd(t.last):''}${t.dur>1?' · נמשך '+t.dur+' ימים':''}${t.pre?' · 🔔 התרעה '+t.pre+' ימים מראש':''}${t.note?'<br>📝 '+esc(t.note):''}</div></div>${st}
     ${t.next&&k<=1&&t.n?`<button class="mini-x" data-act="cl-done" data-id="${t.id}">✓ בוצע</button>`:''}</div>`}
 function cleanForm(t){const o=(v,l,sel)=>`<option value="${v}"${sel?' selected':''}>${l}</option>`;
@@ -1492,7 +1492,7 @@ function renderDaily(){
     const item=x=>{const pts=jparse(x.pointsJson,[]),docs=jparse(x.docsJson,[]).map(id=>(LISTS.docs||[]).find(d=>d.id===id)).filter(Boolean);
       const op=dailyQ.topic===x.id,bo=dailyQ.bodyOpen===x.id,hot=pts.some(p=>/118/.test(p));
       return `<div class="dm cl${hot?' hot':''}${op?' op':''}">
-        <div class="dmt" data-act="dm-top" data-id="${x.id}"><span class="dms">${x.src==='wa'?'💬':'✉️'}</span><b>${esc(x.title||'—')}</b>${docs.length?'<span class="ch">📎</span>':''}<span class="ch">◀</span>
+        <div class="dmt" data-act="dm-top" data-id="${x.id}" onclick=""><span class="dms">${x.src==='wa'?'💬':'✉️'}</span><b>${esc(x.title||'—')}</b>${docs.length?'<span class="ch">📎</span>':''}<span class="ch">◀</span>
           <button class="ttsb${TTS.id===x.id?' on':''}" data-act="dm-say" data-id="${x.id}" data-tts="${x.id}" aria-label="הקראה">${TTS.id===x.id?'■':'▶'}</button></div>
         ${op?`<div class="dmx"><div class="dmh" style="justify-content:flex-end"><button class="pr2m" data-act="dm-menu" data-id="${x.id}" aria-label="אפשרויות">⋮</button>
           ${dailyQ.menu===x.id?`<div class="pmenu"><button data-act="dm-del" data-id="${x.id}" class="del">🗑️ מחיקה</button></div>`:''}</div>
@@ -1635,7 +1635,7 @@ function renderDocs(shelf){
   if(docQ.sort==='abc')list=list.slice().sort((a,b)=>heSort(a.title,b.title));
   const rows=list.map((d,i)=>{const cls=['yd-pdf','yd-xls','yd-doc'][i%3];
     return `<div class="yd-f ${cls} t${i%3}" data-s="${esc(sKey(d.title+' '+(d.fname||'')))}"><span class="tab">${dd(d.date)}</span><div class="bd">
-      <span class="ic" data-act="doc-open" data-id="${d.id}">📄</span>
+      <span class="ic" data-act="doc-open" data-id="${d.id}" onclick="">📄</span>
       <button class="tx" data-act="doc-open" data-id="${d.id}"><b>${esc(d.title)}</b><span>${DOC_SRC[d.src]||'📱'} ${esc(d.from||({mail:'מייל',wa:'WhatsApp'}[d.src]||'הועלה מהטלפון'))}${d.size?' · '+Math.max(1,Math.round(d.size/1024))+' KB':''}</span></button>
       ${isNew(d)?'<span class="nw">חדש</span>':''}
       <button class="pr2m" data-act="doc-menu" data-id="${d.id}" aria-label="אפשרויות">⋮</button>
