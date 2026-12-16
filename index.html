@@ -170,24 +170,42 @@ button{font-family:inherit}
 .ok{color:var(--green);font-weight:800}
 .note{font-size:calc(var(--k,1)*13px);color:var(--muted);margin-top:8px}
 .clseg{display:flex;gap:8px;margin:0 0 12px}
-.clseg button{flex:1;border:1.5px solid var(--gold);background:var(--card);color:var(--navy);border-radius:14px;padding:10px 6px;font:inherit;font-size:17px;font-weight:900;cursor:pointer}
+.clseg button{flex:1;border:1.5px solid var(--gold);background:var(--card);color:var(--navy);border-radius:14px;padding:10px 6px;font:inherit;font-size:calc(var(--k,1)*17px);font-weight:900;cursor:pointer}
 .clseg button.on{background:var(--navy);color:var(--gold2);border-color:var(--navy)}
 .clwk{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
-.clwk b{font-size:17px;color:var(--navy);text-align:center;flex:1}
-.clwk button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--gold);background:var(--card);color:var(--navy);font-size:22px;font-weight:900;cursor:pointer;direction:ltr}
+.clwk b{font-size:calc(var(--k,1)*17px);color:var(--navy);text-align:center;flex:1}
+.clwk button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--gold);background:var(--card);color:var(--navy);font-size:calc(var(--k,1)*22px);font-weight:900;cursor:pointer;direction:ltr}
 .clwk button:disabled{opacity:.3;cursor:default}
 .clcal{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px}
 .clday{border:1.5px solid #E6DCC6;border-radius:14px;overflow:hidden;background:#fff;min-height:96px;display:flex;flex-direction:column}
-.clday .dh{background:var(--navy);color:#fff;font-weight:900;font-size:16px;padding:6px 10px;display:flex;justify-content:space-between}
+.clday .dh{white-space:nowrap;gap:6px;background:var(--navy);color:#fff;font-weight:900;font-size:calc(var(--k,1)*16px);padding:6px 10px;display:flex;justify-content:space-between}
 .clday .dh span{color:var(--gold2);font-weight:700}
 .clday.today{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
 .clday.today .dh{background:var(--gold);color:var(--deep)}.clday.today .dh span{color:var(--deep)}
 .clday.past{opacity:.6}
 .clday .bd{padding:6px;display:flex;flex-direction:column;gap:6px;flex:1}
-.clday .em{color:#B8B0A0;font-size:15px;text-align:center;margin:auto}
-.clit{background:#F6F1E6;border-radius:10px;padding:6px 8px;font-size:15px;font-weight:800;color:var(--navy);line-height:1.3;cursor:pointer}
-.clit small{display:block;font-weight:600;color:var(--muted);font-size:15px}
-.clit.late{background:#FBE4E2;color:#8A1F17}.clit.done{background:#E5F2E3;color:#2E6B2A}.clit.pre{background:#FFF1CC}
+.clday .em{color:#B8B0A0;font-size:calc(var(--k,1)*15px);text-align:center;margin:auto}
+.clit{background:#F6F1E6;border-radius:10px;padding:6px 8px;font-size:calc(var(--k,1)*15px);font-weight:800;color:var(--navy);line-height:1.3;cursor:pointer}
+.clit small{display:block;font-weight:600;color:var(--muted);font-size:calc(var(--k,1)*15px)}
+.clit.late{background:#FBE4E2;color:#8A1F17}
+.clday{cursor:pointer;transition:transform .15s}.clday:active{transform:scale(.97)}
+.kq .mini,.kq .frm input,.kq .frm select,.kq .frm .sv{font-size:calc(var(--k,1)*15px)}.kq .mini-x{font-size:calc(var(--k,1)*13px);padding:6px 10px}
+.kq .clean .cl{font-size:calc(var(--k,1)*18px)}
+.clsheet{position:fixed;inset:0;z-index:60;background:rgba(14,22,40,.45);animation:clfade .2s}
+.clbig{position:fixed;z-index:61;left:3%;right:3%;top:50%;transform:translateY(-50%);min-height:52vh;max-height:86vh;overflow:auto;background:#fff;border-radius:22px;
+  box-shadow:0 18px 50px rgba(0,0,0,.35);border:2px solid var(--gold);animation:clzoom .25s ease-out;display:flex;flex-direction:column}
+.clbig .dh{position:sticky;top:0;background:var(--navy);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px;font-weight:900;font-size:calc(var(--k,1)*22px)}
+.clbig .dh span{color:var(--gold2);font-weight:700}.clbig .dh.today{background:var(--gold);color:var(--deep)}.clbig .dh.today span{color:var(--deep)}
+.clbig .dh button{margin-inline-start:auto;border:none;background:rgba(255,255,255,.18);color:inherit;width:40px;height:40px;border-radius:50%;font-size:22px;font-weight:900;cursor:pointer}
+.clbig .bd{padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.clbig .clit{font-size:calc(var(--k,1)*20px);padding:10px 12px;display:flex;align-items:center;gap:10px;cursor:default}
+.clbig .clit .t{flex:1;min-width:0}.clbig .clit small{font-size:calc(var(--k,1)*16px)}
+.clbig .clit button{flex-shrink:0;border:1.5px solid var(--cream2);background:#fff;border-radius:10px;padding:6px 10px;font:inherit;font-size:calc(var(--k,1)*15px);font-weight:800;color:var(--navy);cursor:pointer}
+.clbig h3{font-size:calc(var(--k,1)*19px);color:var(--navy);margin:8px 0 0;border-top:1.5px solid #EFEADF;padding-top:12px}
+.clhist{display:flex;gap:10px;align-items:baseline;font-size:calc(var(--k,1)*16px);padding:6px 0;border-bottom:1px solid #F2EDE2}
+.clhist b{flex-shrink:0;min-width:3.2em;color:var(--navy)}.clhist .t{flex:1}.clhist .ok2{color:#2E6B2A;font-weight:800}.clhist .no{color:#B3261E;font-weight:800}
+@keyframes clzoom{from{transform:translateY(-50%) scale(.45);opacity:.3}to{transform:translateY(-50%) scale(1);opacity:1}}
+@keyframes clfade{from{opacity:0}}.clit.done{background:#E5F2E3;color:#2E6B2A}.clit.pre{background:#FFF1CC}
 
 /* ── סידור עבודה: שתי עמודות, מתכווץ למסך אחד ── */
 .sd2{columns:2;column-gap:10px;font-size:var(--sf,15px);line-height:var(--lh,1.25)}
@@ -1073,7 +1091,7 @@ function hdrApp(key){
 }
 function fullBtn(key){return `<button class="open-full" data-full="${key}">האפליקציה המלאה ↗</button>`}
 function card(title,en,inner,cnt){return `<div class="card"><h2>${title}${cnt!=null?`<span class="cnt">${cnt}</span>`:''}</h2>${inner}</div>`}
-const SCALE={orders:1.125};
+const SCALE={orders:1.125,quality:1.2};
 const shortH=v=>v.replace(/(\d{1,2}):00\b/g,'$1');
 
 /* סידור: מקטינים את הגופן עד שהכול נכנס במסך אחד בלי גלילה */
@@ -1120,7 +1138,7 @@ if(document.fonts)document.fonts.ready.then(refit); // אחרי טעינת הג�
 
 function renderApp(key){
   hdrApp(key);
-  document.getElementById('appBody').style.setProperty('--k',SCALE[key]||1);
+  document.getElementById('appBody').style.setProperty('--k',SCALE[key]||1);document.getElementById('appBody').classList.toggle('kq',key==='quality');
   let h='';
   if(key==='spira'){
     const {chor,yomi,pachat,nextPachat}=spiraFor(day);
@@ -1345,13 +1363,33 @@ function cleanWeek(off){const t0=pd(iso(new Date()));t0.setDate(t0.getDate()-t0.
       if(!t.n)break;x=addPer(x,t)}
     if(off===0&&t.pre&&t.next>z&&dLeft(t.next)<=t.pre)put(today,{t,k:'pre',x:t.next})}
   return {days:days.filter((D,i)=>i<6||D.it.length),a,z,today}}
+let cleanDay=null;const CL_HSTART='2026-12-16';
+function prevPer(x,t){const d=pd(x);if(t.u==='m')d.setMonth(d.getMonth()-t.n);else d.setDate(d.getDate()-7*t.n);
+  if(t.dow!=null)while(d.getDay()!==t.dow)d.setDate(d.getDate()-1);return iso(d)}
+function cleanHist(dow,ids){const today=iso(new Date()),f=pd(today);f.setDate(f.getDate()-61);const from=iso(f),out=[];
+  for(const t of CLEAN){if(!(t.dow===dow||ids.has(t.id)))continue;
+    const H=(t.hist&&t.hist.length?t.hist:(t.last?[{s:t.last,d:t.last}]:[]));
+    for(const e of H)if(e.d>=from)out.push({x:e.d,t,ok:1,s:e.s});
+    if(t.next&&t.n){let x=prevPer(t.next,t),g=0;const lo=from>CL_HSTART?from:CL_HSTART;
+      while(x>=lo&&g++<40){if(x<today&&!H.some(e=>e.s===x))out.push({x,t,ok:0});x=prevPer(x,t)}}
+    if(t.next&&t.next<today)out.push({x:t.next,t,ok:0,late:1})}
+  return out.sort((a,b)=>b.x.localeCompare(a.x))}
+function renderCleanDay(){const W=cleanWeek(cleanWk),D=W.days.find(q=>q.x===cleanDay)||{x:cleanDay,it:[]},dx=pd(D.x),today=W.today;
+  const H=cleanHist(dx.getDay(),new Set(D.it.map(o=>o.t.id)));
+  return `<div class="clsheet" data-act="cl-dayx"></div><div class="clbig" role="dialog"><div class="dh${D.x===today?' today':''}">יום ${HEDAY[dx.getDay()]} <span>${dd(D.x)}</span><button data-act="cl-dayx" aria-label="סגירה">✕</button></div><div class="bd">
+  ${D.it.length?D.it.map(({t,k,x})=>`<div class="clit${k==='late'?' late':k==='done'?' done':k==='pre'?' pre':''}"><div class="t">${k==='done'?'✓ ':k==='late'?'⚠ ':k==='pre'?'🔔 ':'🧽 '}${esc(t.nm)}
+    <small>${k==='late'?'באיחור מ-'+dd(x)+' · ':k==='pre'?'התרעה: ב-'+dd(x)+' · ':k==='cont'?'יום 2 — המשך · ':k==='done'?'בוצע · ':''}${perTxt(t)}${t.note?' · 📝 '+esc(t.note):''}</small></div>
+    ${k!=='done'&&k!=='pre'&&t.next&&t.next<=today&&t.n?`<button data-act="cl-done" data-id="${t.id}">✓ בוצע</button>`:''}<button data-act="cl-edit" data-id="${t.id}" aria-label="עריכה">✏️</button></div>`).join(''):'<div class="empty" style="text-align:center">אין ניקיון מיוחד ביום הזה</div>'}
+  <h3>📜 היסטוריה — חודשיים אחרונים</h3>
+  ${H.length?H.map(h=>`<div class="clhist"><b>${dd(h.x)}</b><span class="t">${esc(h.t.nm)}</span>${h.ok?`<span class="ok2">✓ בוצע${h.s&&h.s!==h.x?' <small style="font-weight:600;color:var(--muted)">(תוכנן '+dd(h.s)+')</small>':''}</span>`:h.late?'<span class="no">⚠ ממתין</span>':'<span class="no">✗ לא בוצע</span>'}</div>`).join(''):`<div class="empty">עדיין אין היסטוריה — הרישום התחיל ב-${dd(CL_HSTART)}. כל «✓ בוצע» נשמר כאן.</div>`}
+  </div></div>`}
 function renderCleanWeek(){const W=cleanWeek(cleanWk);
   const lbl=cleanWk===0?'השבוע':cleanWk===1?'שבוע הבא':cleanWk===-1?'שבוע שעבר':(cleanWk>0?'בעוד '+cleanWk+' שבועות':'לפני '+(-cleanWk)+' שבועות');
   return `<div class="card"><div class="clwk"><button data-act="cl-wk" data-id="-1" aria-label="שבוע קודם"${cleanWk<=-4?' disabled':''}>›</button><b>${lbl}<br><span style="font-weight:600;color:var(--muted);font-size:15px">${dd(W.a)} – ${dd(W.z)}</span></b><button data-act="cl-wk" data-id="1" aria-label="שבוע הבא">‹</button></div>
-  <div class="clcal">${W.days.map(D=>{const dx=pd(D.x);return `<div class="clday${D.x===W.today?' today':D.x<W.today?' past':''}"><div class="dh">יום ${HEDAY[dx.getDay()]}<span>${dx.getDate()}.${dx.getMonth()+1}</span></div><div class="bd">${
-    D.it.length?D.it.map(({t,k,x})=>`<div class="clit${k==='late'?' late':k==='done'?' done':k==='pre'?' pre':''}" data-act="cl-edit" data-id="${t.id}">${k==='done'?'✓ ':k==='late'?'⚠ ':k==='pre'?'🔔 ':'🧽 '}${esc(t.nm)}${
+  <div class="clcal">${W.days.map(D=>{const dx=pd(D.x);return `<div class="clday${D.x===W.today?' today':D.x<W.today?' past':''}" data-act="cl-day" data-id="${D.x}"><div class="dh">${HEDAY[dx.getDay()]}<span>${dx.getDate()}.${dx.getMonth()+1}</span></div><div class="bd">${
+    D.it.length?D.it.map(({t,k,x})=>`<div class="clit${k==='late'?' late':k==='done'?' done':k==='pre'?' pre':''}">${k==='done'?'✓ ':k==='late'?'⚠ ':k==='pre'?'🔔 ':'🧽 '}${esc(t.nm)}${
       k==='late'?`<small>באיחור מ-${dd(x)}</small>`:k==='pre'?`<small>התרעה: ב-${dd(x)} (בעוד ${dLeft(x)} י׳)</small>`:k==='cont'?'<small>יום 2 — המשך</small>':k==='done'?'<small>בוצע</small>':t.note?`<small>${esc(t.note)}</small>`:''}</div>`).join(''):'<div class="em">—</div>'}</div></div>`}).join('')}</div>
-  <div class="note">לחיצה על ניקיון — עריכה. ${CLEAN.some(t=>!t.next)?`<span style="color:#A06A00">⚠ ללא תאריך: ${CLEAN.filter(t=>!t.next).map(t=>esc(t.nm)).join(' · ')}</span>`:''}</div></div>`}
+  <div class="note">לחיצה על יום — פתיחה בגדול + היסטוריה. ${CLEAN.some(t=>!t.next)?`<span style="color:#A06A00">⚠ ללא תאריך: ${CLEAN.filter(t=>!t.next).map(t=>esc(t.nm)).join(' · ')}</span>`:''}</div></div>`}
 function cleanRow(t){const k=t.next?dLeft(t.next):null;
   const st=k==null?'<span class="tag" style="background:#E0A526">לקבוע תאריך</span>':k<0?`<span class="tag" style="background:#B3261E">באיחור ${-k} י׳</span>`:k===0?'<span class="tag" style="background:#B3261E">היום</span>':k===1?'<span class="tag gold">מחר</span>':`<span class="tag" style="background:#EEF2F8;color:var(--navy)">בעוד ${k} י׳</span>`;
   return `<div class="row"><div class="ic">🧽</div><div class="tx" data-act="cl-edit" data-id="${t.id}" style="cursor:pointer"><div class="nm">${esc(t.nm)}</div>
@@ -1373,7 +1411,7 @@ function renderClean(){
   let h=`<div class="card"><h2>🧹 ניקיונות מיוחדים — היום${due.length?`<span class="cnt">${due.length}</span>`:''}</h2>${due.length?due.map(cleanRow).join(''):'<div class="ok">✓ אין ניקיון מיוחד היום</div>'}
     ${pre.length?`<div class="note" style="font-size:16px;color:#8A5A00;font-weight:800">🔔 התרעה מראש:</div>${pre.map(cleanRow).join('')}`:''}</div>`;
   h+=`<div class="clseg"><button class="${cleanView==='week'?'on':''}" data-act="cl-view" data-id="week">📅 לוח שבועי</button><button class="${cleanView==='list'?'on':''}" data-act="cl-view" data-id="list">📋 רשימה</button></div>`;
-  if(cleanView==='week')h+=renderCleanWeek();
+  if(cleanView==='week'){h+=renderCleanWeek();if(cleanDay)h+=renderCleanDay()}
   else h+=`<div class="card"><h2>📋 כל הניקיונות<span class="cnt">${CLEAN.length}</span></h2>${srt.map(cleanRow).join('')}
     <div class="note">לחיצה על שם — עריכה (תדירות, יום, תאריך הפעם הבאה). «✓ בוצע» — התאריך הבא נקבע אוטומטית. תזכורת — בסקירה היומית ובהתראת 07:00.</div></div>`;
   h+='<div class="mini-row" style="margin-bottom:14px"><button class="mini" data-act="cl-new">＋ ניקיון חדש</button></div>';
@@ -2091,16 +2129,18 @@ document.addEventListener('click',async e=>{
       toast('נשמר ✓');await loadTickets()}
     if(act==='tk-close'){if(!confirm('לסמן כטופל?'))return;await fsPatch(tkCol(b)+'/'+id,{status:'completed',dateCompleted:iso(new Date())});toast('סומן כטופל ✓');await loadTickets()}
     if(act==='push'){await enablePush()}
-    if(act==='cl-new'||act==='cl-edit'){cleanEdit=act==='cl-new'?'new':id;renderApp('quality');document.getElementById('appBody').scrollTop=0}
+    if(act==='cl-new'||act==='cl-edit'){cleanDay=null;cleanEdit=act==='cl-new'?'new':id;renderApp('quality');document.getElementById('appBody').scrollTop=0}
     if(act==='cl-cancel'){cleanEdit=null;renderApp('quality')}
+    if(act==='cl-day'){cleanDay=id;renderApp('quality')}
+    if(act==='cl-dayx'){cleanDay=null;renderApp('quality')}
     if(act==='cl-view'){cleanView=id;localStorage.setItem('ma_clview',id);renderApp('quality')}
-    if(act==='cl-wk'){cleanWk=Math.max(-4,cleanWk+(+id));renderApp('quality')}
+    if(act==='cl-wk'){cleanDay=null;cleanWk=Math.max(-4,cleanWk+(+id));renderApp('quality')}
     if(act==='cl-save'){const nm=v('clN');if(!nm){toast('חסר שם');return}const [n,u]=v('clF').split('|'),dw=v('clD');
       let t=id&&CLEAN.find(q=>q.id===id);if(!t){t={id:'c'+Date.now().toString(36)};CLEAN.push(t)}
       Object.assign(t,{nm,n:+n,u,dow:dw===''?null:+dw,next:v('clX')});a.disabled=true;await saveClean();cleanEdit=null;toast('נשמר ✓');renderApp('quality')}
     if(act==='cl-del'){const t=CLEAN.find(q=>q.id===id);if(!t||!confirm('למחוק את «'+t.nm+'»?'))return;CLEAN.splice(CLEAN.indexOf(t),1);await saveClean();cleanEdit=null;toast('נמחק');renderApp('quality')}
     if(act==='cl-done'){const t=CLEAN.find(q=>q.id===id);if(!t)return;const today=iso(new Date());
-      let x=t.next&&t.next<=today?t.next:today;do{x=addPer(x,t)}while(x<=today);t.last=today;t.next=x;a.disabled=true;await saveClean();
+      let x=t.next&&t.next<=today?t.next:today;t.hist=(t.hist||[]).concat({s:x,d:today}).filter(e=>dLeft(e.d)>-100);do{x=addPer(x,t)}while(x<=today);t.last=today;t.next=x;a.disabled=true;await saveClean();
       toast('✓ בוצע · הבא: '+dd(x));renderAll()}
     if(act==='share-inst'){const u=new URL('install.html',location.href).href,t='ניהול+ — מדריך התקנה · Install guide · Инструкция по установке: '+u;
       if(navigator.share)navigator.share({title:'ניהול+',text:t}).catch(()=>{});else{navigator.clipboard?.writeText(u);toast('הקישור הועתק')}}
