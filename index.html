@@ -119,6 +119,14 @@ button{font-family:inherit}
 .foot{text-align:center;color:var(--muted);font-size:13px;margin-top:22px;line-height:1.7}
 /* מסך הבית — הכול במסך אחד */
 .body.home{display:flex;flex-direction:column;overflow:hidden;padding:12px 14px calc(6px + var(--safe-bot)*.6)}
+.equip-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;flex-shrink:0;margin:0 0 12px;padding:8px 14px;cursor:pointer;font-family:inherit;
+  font-size:20px;font-weight:900;color:var(--navy);background:var(--card);border:2px solid var(--gold);border-radius:16px;box-shadow:0 3px 0 #B8955A,0 5px 10px rgba(16,28,46,.18)}
+.equip-btn:active{transform:translateY(3px);box-shadow:0 0 0 #B8955A}
+.equip-btn span{font-size:24px;line-height:1}
+.eqt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.eqt button{padding:12px 6px;border-radius:14px;border:2px solid var(--gold);background:var(--card);color:var(--navy);font:inherit;font-size:18px;font-weight:900;line-height:1.2;cursor:pointer}
+.eqt button.on{background:var(--navy);color:var(--gold2)}
+.eq .gl{font-size:18px;padding:9px 0}.eq .bcn{font-size:16px}.eq .note,.eq .eqn{font-size:16px;line-height:1.45}
 .home .grid{flex:1;min-height:0;grid-template-rows:repeat(3,minmax(0,1fr));gap:14px 12px}
 .home .tile{min-height:0;padding:8px 6px;gap:4px;border-radius:20px}
 .home .tile svg{width:auto;height:min(64px,45%);aspect-ratio:1}
@@ -741,6 +749,7 @@ table.al td.x{width:34px;text-align:center}
     <div class="cats"></div>
   </div>
   <div class="body home">
+    <button class="equip-btn" data-go="equip"><span>📦</span>ציוד עזר</button>
     <div class="grid">
       <button class="tile" data-go="expiry"><span class="badge" id="bExpiry" hidden></span><svg><use href="#i-expiry"/></svg><span class="lbl">פגי תוקף</span></button>
       <button class="tile" data-go="spira"><span class="badge gold" id="bSpira" hidden></span><svg><use href="#i-count"/></svg><span class="lbl">מה סופרים היום</span></button>
@@ -854,7 +863,7 @@ table.al td.x{width:34px;text-align:center}
 <div id="intro" hidden><video id="introV" playsinline preload="auto" poster="intro.jpg"><source src="intro.mp4" type="video/mp4"></video>
   <button class="in-skip" id="introSkip">דלג ›</button><button class="in-snd" id="introSnd" aria-label="קול">🔊</button></div>
 <div id="lens"></div>
-<div class="bc-ov" id="bcOv"><div class="bc-card"><div class="bc-name" id="bcName"></div><div id="bcBox"></div><div class="bc-hint">הקישו בכל מקום לסגירה</div></div></div>
+<div class="bc-ov" id="bcOv" onclick=""><div class="bc-card"><div class="bc-name" id="bcName"></div><div id="bcBox"></div><div class="bc-hint">הקישו בכל מקום לסגירה</div></div></div>
 <button class="cart-btn cart-fab" aria-label="עגלה"><svg><use href="#i-cart"/></svg><span class="plus">+</span></button>
 <div class="toast" id="toast"></div>
 
@@ -878,6 +887,7 @@ const APPS = {
   meat:   {url:null, he:'בשר ועוף'},
   fish:   {url:null, he:'דגים'},
   bakery: {url:null, he:'מאפייה וקונדיטוריה'},
+  equip:  {url:null, he:'ציוד עזר'},
   yedion: {url:null, he:'ידיעון'},
   nehalim:{url:null, he:'נוהלים'},
   daily:  {url:null, he:'מייל יומי'},
@@ -1056,7 +1066,7 @@ document.addEventListener('click',e=>{
   const ct=e.target.closest('[data-cat]');if(ct){const c=ct.dataset.cat;
     document.getElementById('rkHdr')?.classList.remove('open');
     const top=stack[stack.length-1];if(top==='app:'+c)return;
-    if(['app:person','app:produce','app:meat','app:fish','app:bakery','app:library','app:promos','app:yedion','app:nehalim','app:daily'].includes(top))stack.pop(); // מעבר בין רשימות — בלי לערום מסכים
+    if(['app:person','app:produce','app:meat','app:fish','app:bakery','app:equip','app:library','app:promos','app:yedion','app:nehalim','app:daily'].includes(top))stack.pop(); // מעבר בין רשימות — בלי לערום מסכים
     go(c);return}
   const bc=e.target.closest('[data-bc]');if(bc){showBarcode(bc.dataset.bc,bc.dataset.nm,bc.dataset.gif);return}
   if(e.target.closest('#bcOv')){document.getElementById('bcOv').classList.remove('on');return}
@@ -1194,6 +1204,7 @@ function renderApp(key){
   if(key==='meat') h+=renderGoods('meat');
   if(key==='fish') h+=renderGoods('fish');
   if(key==='bakery') h+=renderGoods('bakery');
+  if(key==='equip') h+=renderEquip();
   if(key==='access') return renderAccess();
   if(key==='install') return renderInstall();
   if(APPS[key]?.url&&!(OWN(branch)&&['expiry','tech','sidur'].includes(key)))h+=fullBtn(key);
@@ -1264,6 +1275,13 @@ const BAKERY=[['🥟 מאפים מלוחים',[
  ['🍞 לחמים וחלות',[
   ['לחם איטלקי','1902134'],['לחם גבטה','93031'],['לחם מחמצת אגוזים צימוקים','6451484'],['באגט רוסטיק כפרי','4170479'],
   ['בגט קרוסטה','9149852'],['חלה קלועה','1902325'],['חלה מתוקה קלועה','1902301'],['חלה מתוקה עגולה','6390752']],'🍞'],
+ ['🥯 מארזים לחמניות',[   /* 25.12.2026 — מסך המשקל „גליל שחור” 1/3 */
+  ["מארז פרצלס","9401912"],["3 בייגלה רומני","2020868"],["3 בייגלה ירושלמי","2759164"],["4 בייגלה טוסט לבן","3495825"],
+  ["חצי ג'בטה לבן 4 יח׳","2759478"],["4 חצי ג'בטה כפרי","3495849"],["לחמניה חלה 4 יח׳","9952346"],["לחמניה דגנים 4 יח׳","9952308"],
+  ["לחמניה חלה מתוקה 4","2759522"],["לחמניה גידרול 4","9399707"],["לחמניה חלה קלה 4","3158591"],["שבלול צימוק 4 יח׳","2759225"],
+  ["לחמניה קשר 5 יח׳","9952377"],["לחמניה קלה 5 יח׳","9401943"],["לחמניות המבורגר 5","3158850"],["חצי באגט 5 יח׳","9952292"],
+  ["מארז לחמניית ביס","9396867"],["לחמניה אצבע 8 יח׳","9952339"],["לחמניית כוסמין","6451996"],["לחמניה כוסמין 5 יח׳","9137842"],
+  ["6 מיני לחמניות פרצל","9148701"],["באגט כפרי","3993"]],'🥯'],
  ['🫓 פיתות',[   /* 24.11.2026 — 4 הפיתות שנמכרות במאפייה (קבוצה 521/7) */
   ['פיתה אסלית אפוי קפוא','3495313'],['פיתה ביס יחידה','9148954'],['פיתה קמח מלא','9399158'],['פיתה כוסמין 50 גרם','7290018077818']],'🫓'],
  ['🌿 Green',[   /* 23.12.2026 — סדרת green (באגטים לנמנעים מגלוטן) + מיני ג'בטה מתוך השלט */
@@ -1278,6 +1296,31 @@ const BAKERY=[['🥟 מאפים מלוחים',[
   ['מאפין יום הולדת שוקו עם מזרה צבעונית (5 יח׳)','7290121010436'],['עוגות מאפין וניל עם שוקולד ציפס (5 יח׳)','7290009397697'],
   ['עוגות מאפין בטעם שוקולד (5 יח׳)','7290009397642'],['קוקיס שוק. חלבי (לק"ג)','99835'],['קוקיס שוקולד חלבי (לק"ג)','99804']],'🎂']]
   .map(([t,a,em])=>[t,a.map(([name,barcodeNum])=>({name,barcodeNum,emoji:em}))]);
+/* ציוד עזר — 25.12.2026, מתוך צילומי המנהל (פריטים שנמחקו בקו לא הוכנסו; 3 הראשונים סומנו 1-2-3). הסדר כמו כאן, לא א-ב */
+const EQUIP={bakery:['🥐 ציוד עזר מאפית',[['🛍️ אריזות למחלקת מאפית',[
+  ["שקית למארז לחמניות 50/340","7290121012065"],["שקית למארז לחמניות 40/340","7290121012058"],["תבנית עוגה מרובעת 200 יח׳","29990795"],["שקית למאפים במשקל","7290121012140"],
+  ["קופסת קרטון למאפים במשקל","2759676"],["שקיות לבאגט - נייר עם חלון צלופן","9401721"],["שקיות לבאגט אותנטי - נייר עם חלון צלופן","4038878"],["שקיות לבאגט קרוסטה (מחמצת)","7290121012218"],
+  ["שקיות ללחם/חלה","7290018077825"],["שקיות ללחם מחמצת","6451644"],["שקיות ל-5 פיתות אסליות (מאפיית אורן משי)","2759546"],["שקיות ל-10 פיתות אסליות (מאפיית אורן משי)","7290015726412"],
+  ["שקיות ל-10 פיתות אסליות (מאפיית מעיין)","7296073708315"],["שקיות ל-5 פיתות תימניות","2759591"],["שקיות ל-10 מיני פיתות (ביס) אסליות","6451590"],["שקיות ל-8 פיתות כוסמין","7290018077849"],
+  ["שקיות לפיתות קמח מלא","9401738"],["קופסת קרטון עם חלון לעוגות סבתא","7290017046426"],["תחתית לעוגות פס - אפייה בסניף","5082184"],["מכסה פלסטיק שקוף - לעוגות לאפייה","5082207"],
+  ["קופסא לאוזני המן וקוקיס","5082177"],["קופסת רולדה לקוקיס ופרפריות","7290121012072"],["קופסת פלסטיק למארז סופגניות ומאפים","94847"],["שקיות לכיסוי עגלות","29995974"],
+  ["מכשיר לסגירת שקיות פיתות (חובק שקיות)","29991334"],["דבק/סרט לסגירת שקיות פיתות","29992010"],["נייר אפייה למגש 40/60","29996803"],["נייר אפייה למגש 50/70","29990122"]]],
+ ['🌾 ציפויים לבצק ומוצרי השלמת אפייה',[
+  ["פרג","90375"],["תחליף ביצים נוזלי","3158584"],["שומשום 10 ק\"ג","6451989"],["שומשום מנופה לציפוי 5 ק\"ג","5082948"],
+  ["אבקת סוכר","7290017046181"]]]],
+  'יש לבצע הזמנה ביום הזמנה הנכון ובשעה הנכונה — אחרת ההזמנה לא תתקבל. בדיקת יום הזמנה: דוחות ← דוח ימי הזמנה.'],
+ general:['🧰 ציוד עזר כללי',[['🛒 תיקי שימוש חוזר',[
+  ["תיק קניות שופרסל","7296073746768"],["תיק קניות יוניברס","7296073706953"]]]],
+  'עכשיו מזמינים את תיק שופרסל. יש לעדכן כל חודש מלאי תפעולי ולבצע הזמנות עפ"י צורך בלבד. המלאי נמצא במחסן מרכזי.']};
+let equipTab='bakery';
+function renderEquip(){
+  const [,groups,note]=EQUIP[equipTab];
+  return `<div class="eq"><div class="eqt">${Object.entries(EQUIP).map(([k,v])=>`<button class="${k===equipTab?'on':''}" data-act="eq-tab" data-id="${k}">${v[0]}</button>`).join('')}</div>`+
+    searchBox('חיפוש ציוד…')+`<div class="card eqn">ℹ️ ${esc(note)}</div>`+
+    groups.map(([title,items])=>`<div class="card"><h2>${title}<span class="cnt">${items.length}</span></h2>${items.map(([n,c])=>
+      `<div class="gl" data-s="${esc(sKey(n+' '+c))}"><span class="gn">${esc(n)}</span><button class="bcn" data-bc="${c}" data-nm="${esc(n)}" data-gif="">${c}</button></div>`).join('')}</div>`).join('')+
+    '<div class="note" style="text-align:center">הקישו על מספר הברקוד להגדלה לסריקה</div></div>';
+}
 const LISTS={fish:FISH,bakery:BAKERY};   // נטען פעם אחת לכל הפעלה
 async function loadList(kind){
   if(LISTS[kind]||LISTS[kind+'_busy'])return;LISTS[kind+'_busy']=1;
@@ -2148,6 +2191,7 @@ document.addEventListener('click',async e=>{
     if(act==='cl-cancel'){cleanEdit=null;renderApp('quality')}
     if(act==='cl-day'){cleanDay=id;renderApp('quality')}
     if(act==='cl-dayx'){cleanDay=null;renderApp('quality')}
+    if(act==='eq-tab'){equipTab=id;listQ='';renderApp('equip');document.getElementById('appBody').scrollTop=0}
     if(act==='cl-view'){cleanView=id;localStorage.setItem('ma_clview',id);renderApp('quality')}
     if(act==='cl-wk'){cleanDay=null;cleanWk=Math.max(-4,cleanWk+(+id));renderApp('quality')}
     if(act==='cl-save'){const nm=v('clN');if(!nm){toast('חסר שם');return}const [n,u]=v('clF').split('|'),dw=v('clD');
